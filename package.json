@@ -1,0 +1,16 @@
+{
+  "description": "Alert new token DLMM (Meteora) di Mini App. Alert saja, bukan trading/live, tanpa wallet/swap/Telegram. Semua angka di config.json.",
+  "engines": {
+    "node": ">=22"
+  },
+  "name": "dlmm-alert",
+  "private": true,
+  "scripts": {
+    "demo": "node src/index.js --demo",
+    "smoke": "node src/index.js --smoke",
+    "start": "node src/index.js",
+    "test": "node test/run.js && node src/index.js --demo"
+  },
+  "type": "module",
+  "version": "0.1.0"
+}

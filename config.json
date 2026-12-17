@@ -1,0 +1,64 @@
+{
+  "_keterangan": "SEMUA angka alert ada di file ini. Provenance: [Post] aturan SickNatureLimit 13 Des 2026, [User] tambahan user 17 Des 2026, [Kita] ambang operasional karena post tidak memberi angka. Alert saja: bukan trading, bukan live, tidak ada wallet/swap/LP otomatis.",
+  "alert": {
+    "_keterangan": "[Kita] satu alert awal per mint per cooldown, lalu satu alert konfirmasi holder sesudah recheck, dan alert peringatan bila distribusi terdeteksi. Alert tampil di Mini App saja, tanpa Telegram.",
+    "cooldownHoursPerMint": 6,
+    "maxStoredAlerts": 200,
+    "maxStoredCandidates": 300
+  },
+  "discovery": {
+    "_keterangan": "[Kita] Meteora DLMM Data API publik tanpa key: pool terbaru (pool_created_at) + pool volume 30m tertinggi, dedupe per mint token non-quote. Poll 5 menit = 3 request Meteora/siklus, jauh di bawah batas 30 request/detik.",
+    "gmgnFinalistsPerCycle": 8,
+    "gmgnPacingMs": 1000,
+    "maxMarketCapUsd": 5000000,
+    "maxPoolAgeHours": 24,
+    "minHolders": 300,
+    "minMarketCapUsd": 30000,
+    "minPoolTvlUsd": 50,
+    "minPoolVolume30mUsd": 250,
+    "newPoolPageSize": 100,
+    "pollSec": 300,
+    "volumePageSize": 100,
+    "volumePages": 2
+  },
+  "gates": {
+    "_devBundledInsiderSniped": "[Post] dev sold ideal 0%; bundled/insider/sniped ideal 0% left atau sangat kecil. [Kita] batas sangat kecil di bawah. Field tidak terukur tidak menggugurkan tapi dilabeli di alert.",
+    "_distribusiBersih": "[Post] BubbleMap cluster terhubung = skip. Cluster tidak ada di API = label tidak terukur, cek manual Rick /bm. [Kita] proxy on-chain: wallet token terbesar di luar reserve pool.",
+    "_holderSehat": "[Post] holder sehat, High Volume % besar, T10/T20 diperiksa (tanpa angka). [Kita] holders dan top10 di bawah; High Volume % dan T20 tidak ada di API GMGN yang kita pakai = label tidak terukur, cek manual Rick /hs.",
+    "_trending": "[Post] trending masih hidup volume besar, tidak harus Top 1. [Kita] diukur volume token 5m GMGN + volume pool DLMM 30m.",
+    "_viewer": "[Post] viewer GMGN harus ratusan, ~10 = sepi skip. Viewer tidak ada di API GMGN yang kita pakai = label tidak terukur, cek manual di chart GMGN; bila field viewer muncul di respons, gerbang ini berlaku.",
+    "_wave1": "[Post] chart masih Wave 1, lewat Wave 1 = skip, mayoritas new pair tidak mature lebih dari satu wave. [Kita] proxy dari candle 1m GMGN sejak token dibuat: umur token, drawdown dari puncak close, posisi harga terhadap puncak.",
+    "maxBundlerPct": 5,
+    "maxDevPct": 1,
+    "maxDrawdownFromPeakPct": 40,
+    "maxInsiderPct": 2,
+    "maxLargestWalletPct": 8,
+    "maxSniperPct": 5,
+    "maxTokenAgeHours": 12,
+    "maxTop10Pct": 25,
+    "minHolders": 300,
+    "minTokenVolume5mUsd": 1000,
+    "minViewer": 100
+  },
+  "holderWatch": {
+    "_keterangan": "[User] lihat wallet besar masih nambah atau sudah mulai ngurangin sejak Wave 1; holder bersih di awal belum tentu bersih setengah jam kemudian, distribusi pelan kelihatan di situ. Snapshot akun token terbesar saat kandidat pertama lolos, dicek ulang berkala.",
+    "addingBalanceGainPct": 10,
+    "addingShareGainPp": 1,
+    "distributionBalanceDropPct": 15,
+    "distributionShareDropPp": 2,
+    "recheckAfterMin": 30,
+    "topAccounts": 10,
+    "watchHours": 6
+  },
+  "ops": {
+    "_miniappPort": "[Kita] 8793/8794/8795 dipakai bot lain",
+    "heartbeatSec": 60,
+    "httpTimeoutMs": 15000,
+    "miniappPort": 8796,
+    "rpcUrls": [
+      "https://api.mainnet-beta.solana.com",
+      "https://solana-rpc.publicnode.com"
+    ],
+    "stateFile": "data/state.json"
+  }
+}
